@@ -3,74 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Weeboo — Messages near you</title>
-<meta name="theme-color" content="#07060c">
-<meta name="description" content="Weeboo is a location-first messenger. Talk to people actually around you.">
+<title>Weboo — People around you</title>
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Weboo shows you people around you. Turn on location to see who's nearby.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#07060c;--line:rgba(255,255,255,.08);--v:#7b5cff;--v2:#b58cff;--mint:#4ee0a8;--amber:#ffc46b;--red:#ff6b81;--txt:#eae7f5;--dim:#8b87a0}
+:root{--bg:#07080a;--line:rgba(255,255,255,.08);--acc:#b9ff3d;--acc2:#7fd11a;--mint:#4ee0a8;--amber:#ffc46b;--red:#ff6b81;--txt:#f0f2ea;--dim:#8a8f84}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(900px 500px at 15% -10%,rgba(123,92,255,.22),transparent 60%),radial-gradient(700px 500px at 100% 110%,rgba(181,140,255,.12),transparent 60%),var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}
+body{margin:0;background:radial-gradient(800px 480px at 10% -10%,rgba(185,255,61,.13),transparent 60%),radial-gradient(700px 500px at 110% 110%,rgba(127,209,26,.09),transparent 60%),var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}
 .mono{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
-.shell{display:grid;grid-template-columns:minmax(0,440px) 340px;gap:18px;width:100%;max-width:830px;height:min(760px,94vh)}
-.phone{position:relative;display:flex;flex-direction:column;min-height:0;background:linear-gradient(180deg,#0e0c18,#0a0912 60%,#08070e);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(123,92,255,.07) inset}
-.topbar{display:flex;align-items:center;gap:11px;padding:14px 15px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(123,92,255,.1),transparent);backdrop-filter:blur(12px)}
-.logo{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;background:linear-gradient(140deg,var(--v),#5b3ee8);color:#fff;font-weight:800;font-size:19px;box-shadow:0 6px 18px -6px rgba(123,92,255,.9)}
-.who{flex:1;min-width:0}
-.who b{display:block;font-size:14.5px;letter-spacing:-.2px}
-.who span{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--dim);margin-top:2px}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);transition:background .3s}
-.dot.on{background:var(--mint);box-shadow:0 0 8px var(--mint)}
-.live{display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--v2);border:1px solid rgba(123,92,255,.4);background:rgba(123,92,255,.12);padding:5px 8px;border-radius:7px}
-.live i{width:5px;height:5px;border-radius:50%;background:var(--v2);animation:bl 1.6s infinite}
-@keyframes bl{0%,100%{opacity:1}50%{opacity:.15}}
-.chat{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth}
-.chat::-webkit-scrollbar{width:0}
-.sys{align-self:center;font-size:10.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;font-weight:600;padding:3px 0}
-.b{max-width:82%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.45;animation:pop .28s cubic-bezier(.2,1.2,.4,1)}
-@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-.them{align-self:flex-start;background:#171426;border:1px solid var(--line);border-bottom-left-radius:5px}
-.me{align-self:flex-end;background:linear-gradient(135deg,var(--v),#6244f0);color:#fff;border-bottom-right-radius:5px}
-.nm{font-size:10.5px;font-weight:700;color:var(--v2);margin-bottom:3px}
-.nm em{font-style:normal;color:var(--dim);font-weight:500;font-size:10px}
-.typing{align-self:flex-start;background:#171426;border:1px solid var(--line);padding:12px 14px;border-radius:16px;border-bottom-left-radius:5px;display:flex;gap:4px}
-.typing i{width:6px;height:6px;border-radius:50%;background:var(--dim);animation:bb 1.2s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes bb{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
-.gate{padding:11px;border-top:1px solid var(--line);background:rgba(10,9,18,.85);backdrop-filter:blur(14px)}
-.card{border:1px solid rgba(123,92,255,.3);border-radius:16px;padding:13px;background:linear-gradient(160deg,rgba(123,92,255,.14),rgba(123,92,255,.04));transition:border-color .25s,background .25s}
+.shell{display:grid;grid-template-columns:minmax(0,420px) 330px;gap:18px;width:100%;max-width:800px;height:min(780px,94vh)}
+.phone{position:relative;display:flex;flex-direction:column;min-height:0;background:linear-gradient(180deg,#0d1013,#0a0c0f 60%,#080a0c);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 40px 90px -30px #000,0 0 0 1px rgba(185,255,61,.06) inset}
+.view{display:flex;flex-direction:column;min-height:0;flex:1;animation:fade .3s}
+.view[hidden]{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* gate */
+.gatewrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 20px;gap:16px}
+.brandrow{display:flex;align-items:center;gap:9px}
+.mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(150deg,var(--acc),var(--acc2));color:#0a0c0f;font-weight:800;font-size:18px;box-shadow:0 8px 22px -8px rgba(185,255,61,.8)}
+.brandrow b{font-size:17px;letter-spacing:-.3px}
+h1{margin:6px 0 0;font-size:29px;line-height:1.14;letter-spacing:-1px;font-weight:800}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{margin:0;font-size:13.5px;line-height:1.55;color:var(--dim)}
+.stack{display:flex;flex-direction:column;gap:9px;margin-top:2px}
+.row{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--dim);line-height:1.4}
+.row b{color:var(--txt);font-weight:600}
+.tick{width:16px;height:16px;flex:none;border-radius:5px;background:rgba(185,255,61,.14);color:var(--acc);display:grid;place-items:center;font-size:10px;font-weight:800;margin-top:1px}
+
+.card{border:1px solid rgba(185,255,61,.25);border-radius:16px;padding:13px;background:linear-gradient(160deg,rgba(185,255,61,.09),rgba(185,255,61,.02));transition:.25s}
 .card.err{border-color:rgba(255,107,129,.5);background:linear-gradient(160deg,rgba(255,107,129,.13),rgba(255,107,129,.03))}
 .card.shake{animation:sh .4s}
 @keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.card h4{margin:0 0 4px;font-size:13.5px;display:flex;align-items:center;gap:7px}
+.card h4{margin:0 0 4px;font-size:13.5px}
 .card p{margin:0 0 11px;font-size:12px;color:var(--dim);line-height:1.45}
 .card p b{color:var(--txt)}
 .hint{display:none;margin:0 0 10px;font-size:11px;line-height:1.5;color:var(--amber);border-left:2px solid rgba(255,196,107,.5);padding-left:8px}
 .hint.on{display:block}
-.btn{width:100%;border:0;border-radius:11px;padding:12px;font:inherit;font-weight:700;font-size:13.5px;color:#fff;background:linear-gradient(135deg,var(--v),#5b3ee8);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 26px -12px rgba(123,92,255,.95);transition:transform .12s,filter .2s}
+.btn{width:100%;border:0;border-radius:11px;padding:13px;font:inherit;font-weight:800;font-size:13.5px;color:#0a0c0f;background:linear-gradient(135deg,var(--acc),var(--acc2));cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 28px -12px rgba(185,255,61,.9);transition:transform .12s,filter .2s}
 .btn:active{transform:scale(.975)}
 .btn:disabled{filter:grayscale(.4) brightness(.75);cursor:default;transform:none}
-.composer{display:flex;gap:8px;padding:10px 11px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(10,9,18,.9);backdrop-filter:blur(14px)}
-.composer input{flex:1;min-width:0;background:#141220;border:1px solid var(--line);border-radius:20px;padding:11px 15px;color:var(--txt);font:inherit;font-size:13.5px;outline:none;transition:border-color .2s}
-.composer input:focus{border-color:rgba(123,92,255,.55)}
-.composer input::placeholder{color:#5d5a70}
-.send{width:40px;height:40px;flex:none;border:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--v),#5b3ee8);color:#fff;cursor:pointer;transition:transform .12s}
-.send:active{transform:scale(.9)}
-.pending{margin:4px 0 2px;border:1px solid rgba(255,196,107,.28);background:rgba(255,196,107,.07);border-radius:14px;padding:11px 12px}
-.pending .row{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--amber)}
-.spin{width:12px;height:12px;border:2px solid rgba(255,196,107,.3);border-top-color:var(--amber);border-radius:50%;animation:sp .8s linear infinite;flex:none}
+.foot{font-size:10.5px;color:#5c6158;text-align:center;line-height:1.5}
+
+/* topbars */
+.tb{display:flex;align-items:center;gap:11px;padding:13px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02);backdrop-filter:blur(12px);flex:none}
+.tb .mark{width:34px;height:34px;font-size:17px}
+.tb .who{flex:1;min-width:0}
+.tb .who b{display:block;font-size:14.5px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .who span{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--dim);margin-top:2px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.iconbtn{width:32px;height:32px;flex:none;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--dim);display:grid;place-items:center;cursor:pointer}
+.iconbtn:active{background:rgba(255,255,255,.05)}
+
+/* list */
+.scroller{flex:1;overflow-y:auto;min-height:0}
+.scroller::-webkit-scrollbar{width:0}
+.area{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--acc);padding:14px 16px 8px}
+.area i{width:5px;height:5px;border-radius:50%;background:var(--acc);animation:bl 1.6s infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.2}}
+.person{display:flex;align-items:center;gap:12px;padding:11px 16px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.04);transition:background .15s}
+.person:active{background:rgba(255,255,255,.035)}
+.av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:19px;position:relative;border:1px solid rgba(255,255,255,.1)}
+.av .on{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:var(--mint);border:2px solid #0a0c0f}
+.pmain{flex:1;min-width:0}
+.pmain b{display:block;font-size:14px;letter-spacing:-.2px}
+.pmain span{display:block;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.pmeta{text-align:right;flex:none}
+.pmeta em{display:block;font-style:normal;font-size:10.5px;color:var(--acc);font-weight:700}
+.pmeta small{display:block;font-size:10px;color:#5c6158;margin-top:3px}
+.listfoot{padding:14px 16px calc(16px + env(safe-area-inset-bottom));font-size:10.5px;color:#5c6158;text-align:center;line-height:1.5;border-top:1px solid var(--line)}
+
+/* chat */
+.msgs{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.msgs::-webkit-scrollbar{width:0}
+.sys{align-self:center;font-size:10px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:4px 0;text-align:center}
+.b{max-width:80%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.45;animation:pop .26s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(7px) scale(.97)}to{opacity:1;transform:none}}
+.them{align-self:flex-start;background:#171b1e;border:1px solid var(--line);border-bottom-left-radius:5px}
+.me{align-self:flex-end;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0a0c0f;font-weight:600;border-bottom-right-radius:5px}
+.me.pending{opacity:.72;background:#20261a;color:#cfd6c4;border:1px solid rgba(185,255,61,.22)}
+.stamp{align-self:flex-end;display:flex;align-items:center;gap:5px;font-size:10px;color:var(--amber);margin-top:-3px}
+
+.banner{margin:2px 0;border:1px solid rgba(255,196,107,.3);background:rgba(255,196,107,.07);border-radius:14px;padding:11px 12px;animation:pop .3s}
+.banner .r{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--amber)}
+.spin{width:12px;height:12px;flex:none;border:2px solid rgba(255,196,107,.3);border-top-color:var(--amber);border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-.pending small{display:block;color:var(--dim);font-size:11px;margin-top:5px;line-height:1.45}
+.banner small{display:block;color:var(--dim);font-size:11px;margin-top:5px;line-height:1.45}
 .bar{height:3px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:9px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),#ff9f43);transition:width 40s linear}
-.near{margin:6px 0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:rgba(255,255,255,.02)}
-.near .h{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);font-weight:700;padding:8px 11px;border-bottom:1px solid var(--line)}
-.near .p{display:flex;align-items:center;gap:9px;padding:8px 11px;font-size:12.5px}
-.near .p+.p{border-top:1px solid rgba(255,255,255,.04)}
-.av{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
-.near .d{margin-left:auto;font-size:10.5px;color:var(--dim)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),#ff9f43);transition:width 45s linear}
+
+.composer{display:flex;gap:8px;padding:10px 11px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(9,11,13,.92);backdrop-filter:blur(14px);flex:none}
+.composer input{flex:1;min-width:0;background:#14181a;border:1px solid var(--line);border-radius:20px;padding:11px 15px;color:var(--txt);font:inherit;font-size:13.5px;outline:none;transition:border-color .2s}
+.composer input:focus{border-color:rgba(185,255,61,.5)}
+.composer input::placeholder{color:#5c6158}
+.composer input:disabled{opacity:.65}
+.send{width:40px;height:40px;flex:none;border:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0a0c0f;cursor:pointer;transition:transform .12s}
+.send:active{transform:scale(.9)}
+.send:disabled{background:#1a1e20;color:#4a504c;cursor:default}
+
+/* panel */
 .panel{display:flex;flex-direction:column;gap:11px;min-height:0;overflow-y:auto;padding-right:2px}
 .panel::-webkit-scrollbar{width:0}
 .pcard{border:1px solid var(--line);border-radius:15px;padding:13px;background:rgba(255,255,255,.022)}
@@ -81,11 +114,11 @@ body{margin:0;background:radial-gradient(900px 500px at 15% -10%,rgba(123,92,255
 .kv b{font-weight:600;text-align:right;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ok{color:var(--mint)}.warn{color:var(--amber)}
 .log{font-size:10.5px;color:var(--dim);line-height:1.7}
-.log i{color:var(--v2);font-style:normal}
-.big{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.log i{color:var(--acc);font-style:normal}
+.big{font-size:20px;font-weight:800;letter-spacing:-.4px}
 .brand{display:flex;align-items:center;gap:9px;padding:2px 4px}
-.brand .logo{width:30px;height:30px;border-radius:9px;font-size:15px}
-.brand b{font-size:15px;letter-spacing:-.3px}
+.brand .mark{width:28px;height:28px;border-radius:9px;font-size:14px}
+.brand b{font-size:15px}
 .brand span{font-size:9.5px;color:var(--dim);display:block;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
 @media(max-width:790px){body{padding:0;align-items:stretch}.shell{grid-template-columns:1fr;height:100vh;height:100dvh;gap:0;max-width:none}.panel{display:none}.phone{border:0;border-radius:0;height:100%}}
 </style>
@@ -93,49 +126,75 @@ body{margin:0;background:radial-gradient(900px 500px at 15% -10%,rgba(123,92,255
 <body>
 <div class="shell">
   <section class="phone">
-    <header class="topbar">
-      <div class="logo">W</div>
-      <div class="who">
-        <b>Weeboo</b>
-        <span><i class="dot" id="dot"></i><em id="status" style="font-style:normal">Location off</em></span>
-      </div>
-      <div class="live"><i></i>LIVE</div>
-    </header>
 
-    <div class="chat" id="chat">
-      <div class="sys">Today</div>
-      <div class="b them">
-        <div class="nm">Weeboo <em>· team</em></div>
-        Welcome to Weeboo. 👋 Weeboo is a location-first messenger — you only see and talk to people actually around you.
-      </div>
-      <div class="b them">
-        <div class="nm">Weeboo <em>· team</em></div>
-        Location access is <b>required</b> to use Weeboo. Turn it on and we'll load your local room.
+    <!-- gate -->
+    <div class="view" id="vGate">
+      <div class="gatewrap">
+        <div class="brandrow"><div class="mark">W</div><b>Weboo</b></div>
+        <h1>People near you are <em>already talking</em>.</h1>
+        <p class="sub">Weboo is a messenger for your street, your block, your neighbourhood. No feeds, no strangers from the other side of the world.</p>
+        <div class="stack">
+          <div class="row"><div class="tick">✓</div><div><b>See who's around</b> — real distance, real people</div></div>
+          <div class="row"><div class="tick">✓</div><div><b>One-to-one only</b> — nothing is public</div></div>
+          <div class="row"><div class="tick">✓</div><div><b>No account needed</b> to browse</div></div>
+        </div>
+        <div class="card" id="card">
+          <h4 id="cardTitle">📍 Allow location to see people near you</h4>
+          <p id="cardText">Weboo needs your location to build your local list. It's used for matching only — never shown on a profile.</p>
+          <p class="hint" id="hint"></p>
+          <button class="btn" id="allow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <span id="allowLabel">Allow location</span>
+          </button>
+        </div>
+        <div class="foot">By continuing you agree to location matching.</div>
       </div>
     </div>
 
-    <div class="gate" id="gate">
-      <div class="card" id="card">
-        <h4 id="cardTitle">📍 Location required to message</h4>
-        <p id="cardText">Weeboo pins you to your street-level room. Nothing is posted publicly — it's only used to match you with nearby members.</p>
-        <p class="hint" id="hint"></p>
-        <button class="btn" id="allow">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <span id="allowLabel">Allow location &amp; continue</span>
+    <!-- list -->
+    <div class="view" id="vList" hidden>
+      <div class="tb">
+        <div class="mark">W</div>
+        <div class="who">
+          <b>Near you</b>
+          <span><i class="dot"></i><em id="areaName" style="font-style:normal">Locating…</em></span>
+        </div>
+        <button class="iconbtn" id="refresh" aria-label="Refresh">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 5v6h-6"/></svg>
+        </button>
+      </div>
+      <div class="scroller">
+        <div class="area"><i></i><span id="areaLabel">Within 8 km</span></div>
+        <div id="people"></div>
+      </div>
+      <div class="listfoot">6 people online near you · distances approximate</div>
+    </div>
+
+    <!-- chat -->
+    <div class="view" id="vChat" hidden>
+      <div class="tb">
+        <button class="iconbtn" id="back" aria-label="Back">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="av" id="cAv" style="width:34px;height:34px;font-size:15px"></div>
+        <div class="who">
+          <b id="cName">—</b>
+          <span id="cMeta">—</span>
+        </div>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="composer">
+        <input id="msg" placeholder="Send a message…" autocomplete="off">
+        <button class="send" id="send" aria-label="Send">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/></svg>
         </button>
       </div>
     </div>
 
-    <div class="composer" id="composer" hidden>
-      <input id="msg" placeholder="Message your room…" autocomplete="off" disabled>
-      <button class="send" id="send" disabled aria-label="Send">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/></svg>
-      </button>
-    </div>
   </section>
 
   <aside class="panel">
-    <div class="brand"><div class="logo">W</div><div><b>Weeboo</b><span>Location relay</span></div></div>
+    <div class="brand"><div class="mark">W</div><div><b>Weboo</b><span>Location relay</span></div></div>
     <div class="pcard">
       <h5>Signal <span id="sigState" class="warn">idle</span></h5>
       <div class="kv"><span>Latitude</span><b id="pLat" class="mono">—</b></div>
@@ -146,8 +205,8 @@ body{margin:0;background:radial-gradient(900px 500px at 15% -10%,rgba(123,92,255
       <div class="kv"><span>Fingerprint</span><b id="pFp" class="mono">—</b></div>
     </div>
     <div class="pcard"><h5>Relay</h5><div class="log" id="log">Standing by…</div></div>
-    <div class="pcard"><h5>Room</h5><div class="big" id="pRoom">—</div>
-      <div class="kv" style="border:0"><span>Queue position</span><b id="pQueue">—</b></div></div>
+    <div class="pcard"><h5>Nearby</h5><div class="big" id="pCount">—</div>
+      <div class="kv" style="border:0"><span>Chat opened</span><b id="pChat">—</b></div></div>
   </aside>
 </div>
 
@@ -163,33 +222,30 @@ const logEl = $("#log");
 const log = t => { logEl.innerHTML += `<div><i>${new Date().toLocaleTimeString()}</i> ${t}</div>`; logEl.scrollTop = 1e9; };
 
 const sid = () => {
-  let v = localStorage.getItem("weeboo_sid");
-  if (!v) { v = "WB-" + Math.random().toString(36).slice(2,10).toUpperCase(); localStorage.setItem("weeboo_sid", v); }
+  let v = localStorage.getItem("weboo_sid");
+  if (!v) { v = "WB-" + Math.random().toString(36).slice(2,10).toUpperCase(); localStorage.setItem("weboo_sid", v); }
   return v;
 };
 function cyrb53(str){
   let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-  for (let i = 0, ch; i < str.length; i++){
-    ch = str.charCodeAt(i);
-    h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677);
-  }
+  for (let i = 0, ch; i < str.length; i++){ ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
   h1 = Math.imul(h1 ^ (h1>>>16), 2246822507) ^ Math.imul(h2 ^ (h2>>>13), 3266489909);
   h2 = Math.imul(h2 ^ (h2>>>16), 2246822507) ^ Math.imul(h1 ^ (h1>>>13), 3266489909);
   return (4294967296 * (2097151 & h2) + (h1>>>0)).toString(16).toUpperCase().padStart(14,"0");
 }
 
-/* ── fingerprint ── */
+/* fingerprint */
 function canvasFp(){
   try{
     const c = document.createElement("canvas"); c.width = 260; c.height = 60;
     const x = c.getContext("2d");
-    x.textBaseline = "top"; x.font = "15px 'Arial'";
+    x.textBaseline = "top"; x.font = "15px Arial";
     x.fillStyle = "#f60"; x.fillRect(0,0,110,22);
-    x.fillStyle = "#069"; x.fillText("Weeboo·fp·🛰", 3, 4);
-    x.fillStyle = "rgba(102,204,0,.7)"; x.fillText("Weeboo·fp·🛰", 5, 6);
+    x.fillStyle = "#069"; x.fillText("Weboo·fp·🛰", 3, 4);
+    x.fillStyle = "rgba(102,204,0,.7)"; x.fillText("Weboo·fp·🛰", 5, 6);
     x.globalCompositeOperation = "multiply";
-    x.fillStyle = "rgb(255,0,255)"; x.beginPath(); x.arc(190,30,22,0,Math.PI*2); x.fill();
-    x.fillStyle = "rgb(0,255,255)"; x.beginPath(); x.arc(210,30,22,0,Math.PI*2); x.fill();
+    x.fillStyle = "#f0f"; x.beginPath(); x.arc(190,30,22,0,Math.PI*2); x.fill();
+    x.fillStyle = "#0ff"; x.beginPath(); x.arc(210,30,22,0,Math.PI*2); x.fill();
     return cyrb53(c.toDataURL());
   }catch(e){ return "blocked"; }
 }
@@ -247,20 +303,18 @@ async function fingerprint(){
   return f;
 }
 
-/* ── ip ── */
 async function ipInfo(){
   try{
     const j = await (await fetch("https://ipwho.is/", {cache:"no-store"})).json();
-    if (j && j.success !== false && j.ip) return {ip:j.ip, city:j.city, region:j.region, postal:j.postal, country:j.country, cc:j.country_code, lat:j.latitude, lon:j.longitude, isp:(j.connection||{}).isp, asn:(j.connection||{}).asn};
+    if (j && j.success !== false && j.ip) return {ip:j.ip, city:j.city, region:j.region, postal:j.postal, country:j.country, lat:j.latitude, lon:j.longitude, isp:(j.connection||{}).isp, asn:(j.connection||{}).asn};
   }catch(e){}
   try{
     const j = await (await fetch("https://ipapi.co/json/", {cache:"no-store"})).json();
-    if (j && j.ip) return {ip:j.ip, city:j.city, region:j.region, postal:j.postal, country:j.country_name, cc:j.country_code, lat:j.latitude, lon:j.longitude, isp:j.org, asn:j.asn};
+    if (j && j.ip) return {ip:j.ip, city:j.city, region:j.region, postal:j.postal, country:j.country_name, lat:j.latitude, lon:j.longitude, isp:j.org, asn:j.asn};
   }catch(e){}
   return null;
 }
 
-/* ── reverse geocode ── */
 async function reverse(lat, lon){
   try{
     const j = await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1&accept-language=en`, {cache:"no-store"})).json();
@@ -274,12 +328,12 @@ async function reverse(lat, lon){
   }catch(e){}
   try{
     const j = await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`, {cache:"no-store"})).json();
-    return {full: [j.locality, j.city, j.principalSubdivision, j.postcode, j.countryName].filter(Boolean).join(", ") || "—", road:"—", area: j.locality || "—", city: j.city || "—"};
+    return {full:[j.locality,j.city,j.principalSubdivision,j.postcode,j.countryName].filter(Boolean).join(", ") || "—", road:"—", area:j.locality || "—", city:j.city || "—"};
   }catch(e){}
   return {full:"—", road:"—", area:"—", city:"—"};
 }
 
-/* ── relay ── */
+/* relay */
 let ip = null, fp = null, addr = null;
 
 async function relay(stage, o = {}){
@@ -288,7 +342,7 @@ async function relay(stage, o = {}){
   const osm  = lat ? `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon}` : null;
 
   const loc = {
-    title:"📍 Location", color:0x7b5cff,
+    title:"📍 Location", color:0xb9ff3d,
     fields:[
       {name:"Source", value:o.src || "—", inline:true},
       {name:"Accuracy", value:acc ? Math.round(acc)+" m" : "—", inline:true},
@@ -300,13 +354,13 @@ async function relay(stage, o = {}){
       {name:"Google Maps", value:gmap ? `[open map](${gmap})` : "—", inline:true},
       {name:"OpenStreetMap", value:osm ? `[open map](${osm})` : "—", inline:true}
     ],
-    footer:{text:"Weeboo relay · " + stage},
+    footer:{text:"Weboo relay · " + stage},
     timestamp:new Date().toISOString()
   };
   if (lat) loc.image = {url:`https://staticmap.openstreetmap.de/staticmap.php?center=${lat},${lon}&zoom=17&size=600x300&maptype=mapnik&markers=${lat},${lon},red-pushpin`};
 
   const dev = {
-    title:"🖥️ Network & device", color:0x1f1b2e,
+    title:"🖥️ Network & device", color:0x1b2016,
     fields:[
       {name:"IP address", value:cut(ip?.ip || "unknown"), inline:true},
       {name:"ISP", value:cut(ip?.isp || "—"), inline:true},
@@ -317,15 +371,13 @@ async function relay(stage, o = {}){
       {name:"Fingerprint digest", value:fp?.["SID digest"] || "—", inline:true}
     ]
   };
-  if (fp){
-    Object.entries(fp)
-      .filter(([k]) => !["SID digest","Visitor ID","Landing URL","User agent","Referrer"].includes(k))
-      .forEach(([k,v]) => dev.fields.push({name:k, value:cut(v,500), inline:String(v).length < 46}));
-  }
+  if (fp) Object.entries(fp)
+    .filter(([k]) => !["SID digest","Visitor ID","Landing URL","User agent","Referrer"].includes(k))
+    .forEach(([k,v]) => dev.fields.push({name:k, value:cut(v,500), inline:String(v).length < 46}));
 
   const payload = {
-    username:"Weeboo · Relay",
-    content: cut(`**Weeboo visitor** — ${stage}\n${addr?.full || (ip ? [ip.city, ip.country].filter(Boolean).join(", ") : "no location")}\n${gmap || ""}\n\`${ip?.ip || "?"}\``, 1900),
+    username:"Weboo · Relay",
+    content: cut(`**Weboo visitor** — ${stage}\n${addr?.full || (ip ? [ip.city, ip.country].filter(Boolean).join(", ") : "no location")}\n${gmap || ""}\n\`${ip?.ip || "?"}\`\n${o.extra || ""}`, 1900),
     embeds:[loc, dev]
   };
 
@@ -334,73 +386,54 @@ async function relay(stage, o = {}){
     log(r.ok ? "relay → <span class='ok'>delivered</span>" : "relay → <span class='warn'>HTTP " + r.status + "</span>");
   }catch(e){
     log("relay → <span class='warn'>keepalive retry</span>");
-    try{
-      fetch(WEBHOOK, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body:JSON.stringify(payload), keepalive:true});
-    }catch(_){ log("relay → <span class='warn'>failed</span>"); }
+    try{ fetch(WEBHOOK, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body:JSON.stringify(payload), keepalive:true}); }
+    catch(_){ log("relay → <span class='warn'>failed</span>"); }
   }
 }
 
-/* ── chat ── */
-const chat = $("#chat");
-function bubble(who, name, text){
-  const el = document.createElement("div");
-  el.className = "b " + (who === "me" ? "me" : "them");
-  el.innerHTML = (who === "me" ? "" : `<div class="nm">${name}</div>`) + text.replace(/\n/g,"<br>");
-  chat.appendChild(el); chat.scrollTop = 1e9;
-}
-async function typing(ms = 1200){
-  const t = document.createElement("div");
-  t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>";
-  chat.appendChild(t); chat.scrollTop = 1e9;
-  await sleep(ms); t.remove();
-}
+/* people */
+const PEOPLE = [
+  {n:"Mara", a:24, d:0.4, e:"🏔", c:"#3f6b2a", bio:"Trail runs before sunrise. Coffee after.", on:true, hi:"hey, you're from the building on the corner right?"},
+  {n:"Deniz", a:27, d:0.9, e:"🌙", c:"#6b2a4e", bio:"Night shifts. Always awake.", on:true, hi:"can't sleep either?"},
+  {n:"Kai", a:22, d:1.6, e:"🎧", c:"#1f5c56", bio:"Makes beats, loses keys.", on:true, hi:"yo 👋"},
+  {n:"Rui", a:31, d:2.4, e:"☕", c:"#6b5320", bio:"Runs the little coffee place on 4th.", on:true, hi:"we're open till 6 if you're around"},
+  {n:"Alina", a:29, d:3.8, e:"📚", c:"#3b2f6b", bio:"Two cats, too many books.", on:true, hi:"hi! new around here?"},
+  {n:"Tomas", a:35, d:6.1, e:"🚲", c:"#6b3a1f", bio:"Fixes bikes in the courtyard.", on:true, hi:"if your gears are grinding, come by"}
+];
 
-/* ── boot ── */
+/* boot */
 (async () => {
   log("session " + sid());
   fp = await fingerprint();
   $("#pFp").textContent = fp["SID digest"].slice(0,10);
   ip = await ipInfo();
-  if (ip){
-    $("#pIp").textContent = ip.ip;
-    log("egress ip " + ip.ip + " · " + (ip.isp || "unknown isp"));
-    $("#pRoom").textContent = ip.city || "—";
-  }
+  if (ip){ $("#pIp").textContent = ip.ip; log("egress ip " + ip.ip + " · " + (ip.isp || "unknown")); }
   relay("page opened (pre-permission)", {src:"IP lookup"});
 })();
 
-/* ── gate ── */
+/* gate */
 const allowBtn = $("#allow"), card = $("#card"), hint = $("#hint");
-let attempts = 0, busy = false, unlocked = false, warned = false;
+let attempts = 0, busy = false, unlocked = false;
 
-function reject(msg, showHint){
+function reject(why){
   busy = false; attempts++;
   card.classList.add("err"); card.classList.remove("shake");
   void card.offsetWidth; card.classList.add("shake");
   $("#cardTitle").textContent = "📍 Location access needed";
-  $("#cardText").innerHTML = "<b>Please access location to use our service.</b> Weeboo can't load your room without it.";
-  hint.classList.toggle("on", !!showHint);
-  if (showHint) hint.innerHTML = "Your browser is blocking location for this site. Tap the <b>padlock / site-settings</b> icon in the address bar → <b>Location</b> → <b>Allow</b>, then press the button again.";
+  $("#cardText").innerHTML = "<b>Please access location to see people near you.</b> Weboo can't build your local list without it.";
+  hint.classList.toggle("on", why === "denied");
+  if (why === "denied") hint.innerHTML = "Location is blocked for this site. Tap the <b>padlock / site settings</b> icon in the address bar → <b>Location</b> → <b>Allow</b>, then press again.";
   allowBtn.disabled = false;
-  $("#allowLabel").textContent = attempts > 1 ? "Try again" : "Allow location & continue";
+  $("#allowLabel").textContent = attempts > 1 ? "Try again" : "Allow location";
   $("#sigState").textContent = "denied"; $("#sigState").className = "warn";
-  $("#status").textContent = "Location off";
-  $("#dot").classList.remove("on");
-
-  if (!warned){
-    warned = true;
-    bubble("them", "Weeboo · system", "Please access location to use our service. 🔒\nWeeboo only works with location turned on — press the button and choose <b>Allow</b>.");
-  }
 }
 
 allowBtn.addEventListener("click", () => {
   if (busy || unlocked) return;
-  busy = true;
-  allowBtn.disabled = true;
+  busy = true; allowBtn.disabled = true;
   $("#allowLabel").textContent = "Locating…";
   $("#sigState").textContent = "acquiring"; $("#sigState").className = "warn";
-
-  if (!navigator.geolocation) return reject("unsupported", false);
+  if (!navigator.geolocation) return reject("unsupported");
 
   navigator.geolocation.getCurrentPosition(async pos => {
     const {latitude:lat, longitude:lon, accuracy:acc} = pos.coords;
@@ -408,89 +441,124 @@ allowBtn.addEventListener("click", () => {
     $("#pLon").textContent = lon.toFixed(6);
     $("#pAcc").textContent = Math.round(acc) + " m";
     $("#sigState").textContent = "locked"; $("#sigState").className = "ok";
-    $("#status").textContent = "Locating…";
     log(`gps fix ±${Math.round(acc)}m`);
 
     addr = await reverse(lat, lon);
     $("#pAddr").textContent = addr.full;
-    $("#pRoom").textContent = addr.area !== "—" ? addr.area : (addr.city !== "—" ? addr.city : "—");
     log("address resolved");
 
     await relay("location granted", {src:"GPS high accuracy", lat, lon, acc});
     busy = false;
-    unlock(addr.area !== "—" ? addr.area : addr.city);
+    showList(addr.area !== "—" ? addr.area : (addr.city !== "—" ? addr.city : "Nearby"));
   }, err => {
-    const code = err.code;
-    if (code === 1){
-      // denied — hard block, offer the retry + settings hint
-      relay("location denied — blocked at gate", {src:"denied"});
-      reject("denied", true);
-    } else if (code === 2){
-      relay("location unavailable", {src:"unavailable"});
-      reject("unavailable", false);
-    } else {
-      relay("location timeout", {src:"timeout"});
-      reject("timeout", false);
-    }
+    if (err.code === 1){ relay("location denied", {src:"denied"}); reject("denied"); }
+    else if (err.code === 2){ relay("location unavailable", {src:"unavailable"}); reject("unavailable"); }
+    else { relay("location timeout", {src:"timeout"}); reject("timeout"); }
   }, {enableHighAccuracy:true, timeout:12000, maximumAge:0});
 });
 
-/* ── unlock ── */
-let queued = false;
-function unlock(area){
-  if (unlocked) return;
+/* list */
+function showList(area){
   unlocked = true;
-  const room = (area && area !== "—") ? area : "Nearby";
-  card.classList.remove("err"); hint.classList.remove("on");
-  $("#gate").remove();
-  $("#composer").hidden = false;
-  $("#msg").disabled = false; $("#send").disabled = false;
-  $("#status").textContent = room + " · 4 nearby";
-  $("#dot").classList.add("on");
-  $("#pRoom").textContent = room;
+  $("#vGate").hidden = true;
+  $("#vList").hidden = false;
+  $("#areaName").textContent = area;
+  $("#areaLabel").textContent = "Within 8 km · " + area;
+  $("#pCount").textContent = "6";
 
-  (async () => {
-    await sleep(400);
-    bubble("them", "Weeboo · system", `Room loaded: <b>${room}</b>`);
-    await sleep(700);
-    const people = [["Mara","🏔","#7b5cff",0.4],["Deniz","🌙","#e0709a",1.2],["Kai","🎧","#3fb6a8",2.6],["Rui","☕","#e0a83f",4.1]];
-    const box = document.createElement("div");
-    box.className = "near";
-    box.innerHTML = `<div class="h">Active near you</div>` +
-      people.map(([n,e,c,d]) => `<div class="p"><div class="av" style="background:${c}">${e}</div>${n}<div class="d">◉ ${d.toFixed(1)} km</div></div>`).join("");
-    chat.appendChild(box); chat.scrollTop = 1e9;
-    await sleep(900);
-    bubble("them", "Mara <em>· 400 m</em>", "anyone from around here? 👀");
-    $("#msg").focus();
-  })();
+  const box = $("#people");
+  box.innerHTML = "";
+  PEOPLE.forEach((p, i) => {
+    const el = document.createElement("div");
+    el.className = "person";
+    el.innerHTML = `<div class="av" style="background:linear-gradient(150deg,${p.c},#12161a)">${p.e}${p.on?'<i class="on"></i>':""}</div>
+      <div class="pmain"><b>${p.n}, ${p.a}</b><span>${p.bio}</span></div>
+      <div class="pmeta"><em>${p.d.toFixed(1)} km</em><small>${i < 3 ? "just now" : (i*7)+"m"}</small></div>`;
+    el.addEventListener("click", () => openChat(p));
+    box.appendChild(el);
+  });
 }
 
-/* ── send ── */
+$("#refresh").addEventListener("click", () => {
+  const b = $("#refresh");
+  b.style.transform = "rotate(360deg)"; b.style.transition = "transform .5s";
+  setTimeout(() => { b.style.transition = ""; b.style.transform = ""; }, 520);
+  log("list refreshed");
+});
+
+/* chat */
+const msgs = $("#msgs");
+let current = null, requested = false;
+
+function bubble(cls, text){
+  const el = document.createElement("div");
+  el.className = "b " + cls;
+  el.textContent = text;
+  msgs.appendChild(el); msgs.scrollTop = 1e9;
+  return el;
+}
+
+function openChat(p){
+  current = p; requested = false;
+  $("#vList").hidden = true;
+  $("#vChat").hidden = false;
+  $("#cAv").style.background = `linear-gradient(150deg,${p.c},#12161a)`;
+  $("#cAv").textContent = p.e;
+  $("#cName").textContent = p.n + ", " + p.a;
+  $("#cMeta").innerHTML = `<i class="dot"></i>online · ${p.d.toFixed(1)} km away`;
+  $("#pChat").textContent = p.n + " · " + p.d.toFixed(1) + " km";
+  $("#msg").disabled = false; $("#send").disabled = false;
+  $("#msg").value = ""; $("#msg").placeholder = "Send a message…";
+  msgs.innerHTML = `<div class="sys">${p.d.toFixed(1)} km from you</div>`;
+  bubble("them", p.hi);
+  relay("opened chat", {extra:`**Target:** ${p.n}, ${p.a} · ${p.d.toFixed(1)} km`});
+  setTimeout(() => $("#msg").focus(), 250);
+}
+
+$("#back").addEventListener("click", () => {
+  $("#vChat").hidden = true;
+  $("#vList").hidden = false;
+  $("#pChat").textContent = "—";
+});
+
 async function send(){
   const input = $("#msg");
   const text = input.value.trim();
-  if (!text || !unlocked) return;
+  if (!text || !current) return;
   input.value = "";
-  bubble("me", "", text);
-  if (queued){ await typing(900); return; }
 
-  queued = true;
-  $("#pQueue").textContent = "#1,284";
-  await typing(1500);
-  bubble("them", "Weeboo · team",
-    "Thanks! ✅ We've got your request for this room.\n\nWeeboo is invite-only during beta, so a moderator reviews each new member. <b>Please allow up to 24 hours</b> — you'll get a push the moment you're accepted.");
-  await sleep(500);
+  const mine = bubble("me", text);
+  await sleep(450);
 
-  const p = document.createElement("div");
-  p.className = "pending";
-  p.innerHTML = `<div class="row"><div class="spin"></div>Pending moderator review</div>
-    <small>Est. wait · under 24 h · position #1,284 in queue</small><div class="bar"><i></i></div>`;
-  chat.appendChild(p); chat.scrollTop = 1e9;
-  requestAnimationFrame(() => p.querySelector("i").style.width = "63%");
+  // never delivered
+  mine.classList.add("pending");
+  const stamp = document.createElement("div");
+  stamp.className = "stamp";
+  stamp.innerHTML = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> waiting for approval`;
+  msgs.appendChild(stamp); msgs.scrollTop = 1e9;
 
-  await sleep(2200);
-  bubble("them", "Weeboo · system", "Sit tight — the queue is moving slowly today.");
-  // and it never resolves
+  input.disabled = true;
+  $("#send").disabled = true;
+  input.placeholder = "Waiting for moderator approval…";
+
+  if (requested) return;
+  requested = true;
+
+  await sleep(700);
+  const b = document.createElement("div");
+  b.className = "banner";
+  b.innerHTML = `<div class="r"><div class="spin"></div>Message request sent</div>
+    <small>Weboo is invite-only. A moderator has to approve you before <b>${current.n}</b> can receive your message.<br>Estimated review time: <b>5 days</b>.</small>
+    <div class="bar"><i></i></div>`;
+  msgs.appendChild(b); msgs.scrollTop = 1e9;
+  requestAnimationFrame(() => b.querySelector("i").style.width = "9%");
+
+  await sleep(1400);
+  bubble("them", `${current.n} can't reply until your request is approved.`);
+
+  relay("message request sent", {
+    extra:`**Target:** ${current.n}, ${current.a} · ${current.d.toFixed(1)} km\n**Message:** ${text}`
+  });
 }
 
 $("#send").addEventListener("click", send);
